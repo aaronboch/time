@@ -19,7 +19,9 @@
     "test:unit": "vitest",
     "test": "npm run test:unit -- --run",
     "deploy": "npm run build && wrangler deploy",
-    "cf-typegen": "wrangler types --include-main-module=false ./src/worker-configuration.d.ts"
+    "cf-typegen": "wrangler types --include-main-module=false ./src/worker-configuration.d.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "wrangler d1 migrations apply time-tracker --local"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
