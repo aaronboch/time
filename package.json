@@ -21,10 +21,12 @@
     "deploy": "npm run build && wrangler deploy",
     "cf-typegen": "wrangler types --include-main-module=false ./src/worker-configuration.d.ts",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "wrangler d1 migrations apply time-tracker --local"
+    "db:migrate": "wrangler d1 migrations apply time-tracker --local",
+    "db:studio": "drizzle-kit studio"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@libsql/client": "^0.18.0",
     "@sveltejs/adapter-auto": "^8.0.1",
     "@sveltejs/adapter-cloudflare": "^9",
     "@sveltejs/kit": "^3.2.0",
