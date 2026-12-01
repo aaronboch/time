@@ -7,7 +7,7 @@
 </script>
 
 <h1>Welcome to SvelteKit</h1>
-<p>
+<div>
 	{#each data.running as entry (entry.id)}
 		<Timer
 			running={true}
@@ -17,7 +17,7 @@
 			pausedMs={entry.pausedMs}
 		></Timer>
 	{/each}
-</p>
+</div>
 
 <form method="POST" action="?/start" use:enhance>
 	<label>
