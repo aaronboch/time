@@ -3,6 +3,15 @@
 	import { enhance } from '$app/forms';
 	import type { PageProps } from './$types';
 
+	let now = $state(Date.now())
+    $effect(() => {
+        const interval = setInterval(() => {
+            now = Date.now();
+        }, 1000);
+
+        return () => clearInterval(interval)
+    })
+
 	let { data, form }: PageProps = $props();
 </script>
 
@@ -15,6 +24,7 @@
 			startedAt={entry.startedAt}
 			pausedAt={entry.pausedAt}
 			pausedMs={entry.pausedMs}
+			{now}
 		></Timer>
 	{/each}
 </div>

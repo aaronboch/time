@@ -1,14 +1,7 @@
 <script lang="ts">
-    let { running, activity, startedAt, pausedAt, pausedMs }: { running: boolean; activity: string; startedAt: number, pausedAt: number | null, pausedMs: number} = $props();
+    let { running, activity, startedAt, pausedAt, pausedMs, now }: { running: boolean; activity: string; startedAt: number, pausedAt: number | null, pausedMs: number, now: number} = $props();
 
-    let now = $state(Date.now())
-    $effect(() => {
-        const interval = setInterval(() => {
-            now = Date.now();
-        }, 1000);
 
-        return () => clearInterval(interval)
-    })
 
     let timer: number = $derived((pausedAt ?? now) - startedAt - pausedMs);
 
