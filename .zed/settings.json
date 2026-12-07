@@ -1,0 +1,10 @@
+// Project-level Zed settings for this repo.
+{
+  "inlay_hints": {
+    // Hidden by default; hold Alt to show them temporarily.
+    "enabled": false,
+    "toggle_on_modifiers_press": {
+      "alt": true
+    }
+  }
+}
