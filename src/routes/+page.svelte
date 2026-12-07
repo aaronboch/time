@@ -20,6 +20,7 @@
 	{#each data.running as entry (entry.id)}
 		<Timer
 			running={true}
+			id={entry.id}
 			activity={entry.activity}
 			startedAt={entry.startedAt}
 			pausedAt={entry.pausedAt}
@@ -34,7 +35,7 @@
 		Activity:
 		<input type="text" name="activity" placeholder="Type your activity here" />
 	</label>
-	<button type="submit">Submit</button>
+	<button type="submit">Start</button>
 </form>
 
 {#if form?.error}

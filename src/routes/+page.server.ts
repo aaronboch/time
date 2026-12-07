@@ -1,5 +1,5 @@
 import { env } from 'cloudflare:workers';
-import { isNull } from 'drizzle-orm';
+import { eq, isNull } from 'drizzle-orm';
 import { getDb } from '#lib/server/db/index.ts';
 import { entries } from '#lib/server/db/schema.ts';
 import {fail} from '@sveltejs/kit';
@@ -27,5 +27,15 @@ export const actions = {
 		});
 
 		return { success: true };
-	}
+    },
+    stop: async({ request } ) => {
+        const formData = await request.formData();
+        const id = formData.get('id')
+        console.log('id', id);
+        if (typeof id !== 'string' || id.trim() === '') {
+            return fail(400, { error: 'id is null' });
+        }
+
+        await getDb(env.DB).update(entries).set({endedAt:Date.now()}).where(eq(entries.id, Number(id)))
+    }
 } satisfies Actions;
