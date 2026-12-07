@@ -19,7 +19,6 @@
 <div>
 	{#each data.running as entry (entry.id)}
 		<Timer
-			running={true}
 			id={entry.id}
 			activity={entry.activity}
 			startedAt={entry.startedAt}
