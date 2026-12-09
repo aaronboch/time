@@ -2,15 +2,16 @@
 	import Timer from '#lib/components/Timer.svelte';
 	import { enhance } from '$app/forms';
 	import type { PageProps } from './$types';
+	import { msToHMS, toDateAndTime } from '#lib/format.ts';
 
-	let now = $state(Date.now())
-    $effect(() => {
-        const interval = setInterval(() => {
-            now = Date.now();
-        }, 1000);
+	let now = $state(Date.now());
+	$effect(() => {
+		const interval = setInterval(() => {
+			now = Date.now();
+		}, 1000);
 
-        return () => clearInterval(interval)
-    })
+		return () => clearInterval(interval);
+	});
 
 	let { data, form }: PageProps = $props();
 </script>
@@ -40,3 +41,16 @@
 {#if form?.error}
 	<p>{form.error}</p>
 {/if}
+
+<div>
+	{#each data.finished as entry (entry.id)}
+		<p>
+			{entry.activity}
+			Started: {toDateAndTime(entry.startedAt)}
+			{#if entry.endedAt !== null}
+				Ended: {toDateAndTime(entry.endedAt)}
+				Total: {msToHMS(entry.endedAt - entry.startedAt - entry.pausedMs)}
+			{/if}
+		</p>
+	{/each}
+</div>
