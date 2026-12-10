@@ -20,11 +20,15 @@
 				<td><div class="max-w-60 wrap-break-word">{entry.activity}</div></td>
 				<td>{toDateAndTime(entry.startedAt)}</td>
 				<td>
-					{#if entry.endedAt !== null}{toDateAndTime(entry.endedAt)} {:else} endedAt null
+					{#if entry.endedAt !== null}{toDateAndTime(entry.endedAt)}
+					{:else}
+						endedAt null
 					{/if}
 				</td>
 				<td>
-					{#if entry.endedAt !== null}{msToHMS(entry.endedAt - entry.startedAt - entry.pausedMs)} {:else} endedAt null
+					{#if entry.endedAt !== null}{msToHMS(entry.endedAt - entry.startedAt - entry.pausedMs)}
+					{:else}
+						endedAt null
 					{/if}
 				</td>
 			</tr>
