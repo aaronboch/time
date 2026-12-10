@@ -1,29 +1,24 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { msToHMS } from '#lib/format.ts';
+	import type { Entry } from '#lib/server/db/schema.ts';
 	let {
-		id,
-		activity,
-		startedAt,
-		pausedAt,
-		pausedMs,
+		entry,
 		now
 	}: {
-		id: number;
-		activity: string;
-		startedAt: number;
-		pausedAt: number | null;
-		pausedMs: number;
+		entry: Entry;
 		now: number;
 	} = $props();
-	let paused = $derived(pausedAt !== null);
-	let timer: number = $derived((pausedAt ?? now) - startedAt - pausedMs);
-	let pausedFor: number = $derived(pausedAt === null ? pausedMs : now - pausedAt + pausedMs);
+	let paused = $derived(entry.pausedAt !== null);
+	let timer: number = $derived((entry.pausedAt ?? now) - entry.startedAt - entry.pausedMs);
+	let pausedFor: number = $derived(
+		entry.pausedAt === null ? entry.pausedMs : now - entry.pausedAt + entry.pausedMs
+	);
 </script>
 
 <div class="flex justify-between gap-4">
 	<div class="flex flex-col p-2">
-		<span class="text-2xl">{activity}</span>
+		<span class="text-2xl">{entry.activity}</span>
 		<div>
 			<span class="text-2xl tabular-nums">{msToHMS(timer)}</span>
 			<span class="text-sm text-gray-500 tabular-nums">{msToHMS(pausedFor)}</span>
@@ -34,7 +29,7 @@
 			<button
 				type="submit"
 				name="id"
-				value={id}
+				value={entry.id}
 				class="cursor-pointer border px-8 py-1 hover:bg-gray-100 hover:text-black"
 			>
 				{paused ? 'Resume' : 'Pause'}
@@ -45,7 +40,7 @@
 			<button
 				type="submit"
 				name="id"
-				value={id}
+				value={entry.id}
 				class="cursor-pointer border px-8 py-1 hover:bg-gray-100 hover:text-black"
 			>
 				Stop

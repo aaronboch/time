@@ -31,14 +31,7 @@
 			</button>
 		</form>
 		{#each data.running as entry (entry.id)}
-			<Timer
-				id={entry.id}
-				activity={entry.activity}
-				startedAt={entry.startedAt}
-				pausedAt={entry.pausedAt}
-				pausedMs={entry.pausedMs}
-				{now}
-			></Timer>
+			<Timer {entry} {now}></Timer>
 		{:else}
 			<p>No timers running</p>
 		{/each}
