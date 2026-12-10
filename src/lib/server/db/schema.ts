@@ -49,3 +49,5 @@ export const entryTags = sqliteTable(
 	},
 	(t) => [primaryKey({ columns: [t.entryId, t.tagId] }), index('idx_entry_tags_tag').on(t.tagId)]
 );
+
+export type Entry = typeof entries.$inferSelect;

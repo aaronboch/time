@@ -10,4 +10,6 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-{@render children()}
+<div class="mx-auto max-w-5xl border p-4">
+	{@render children()}
+</div>
