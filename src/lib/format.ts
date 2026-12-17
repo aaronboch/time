@@ -5,7 +5,13 @@ export function msToHMS(ms: number) {
 	return [hours, minutes, seconds].map((v) => String(v).padStart(2, '0')).join(':');
 }
 
+const TIME_ZONE = 'Europe/Berlin';
+
 export function toDateAndTime(val: number) {
 	const date = new Date(val);
-	return date.toLocaleDateString() + ' ' + date.toLocaleTimeString();
+	return (
+		date.toLocaleDateString('de-DE', { timeZone: TIME_ZONE }) +
+		' ' +
+		date.toLocaleTimeString('de-DE', { timeZone: TIME_ZONE })
+	);
 }
