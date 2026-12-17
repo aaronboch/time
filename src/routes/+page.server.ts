@@ -4,6 +4,7 @@ import { getDb } from '#lib/server/db/index.ts';
 import { entries } from '#lib/server/db/schema.ts';
 import { error, fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
+import { floorToSeconds } from '#lib/time.ts';
 
 export const load: PageServerLoad = async () => {
 	const running = await getDb(env.DB).select().from(entries).where(isNull(entries.endedAt));
@@ -20,6 +21,8 @@ export const actions = {
 	start: async ({ request }) => {
 		const formData = await request.formData();
 		const activity = formData.get('activity');
+		const now = floorToSeconds(Date.now());
+
 		console.log('activity', activity);
 		if (typeof activity !== 'string' || activity.trim() === '') {
 			return fail(400, { error: 'Activity is required' });
@@ -28,7 +31,7 @@ export const actions = {
 		await getDb(env.DB).insert(entries).values({
 			userId: 'PLACEHOLDER',
 			activity: activity.trim(),
-			startedAt: Date.now()
+			startedAt: now
 		});
 
 		return { success: true };
@@ -37,6 +40,7 @@ export const actions = {
 		const formData = await request.formData();
 		const id = formData.get('id');
 		const entry = await verifyEntry(id);
+		const now = floorToSeconds(Date.now());
 
 		const { pausedAt } = entry;
 		const running = pausedAt === null;
@@ -46,34 +50,29 @@ export const actions = {
 				.update(entries)
 				.set({
 					pausedAt: null,
-					pausedMs: entry.pausedMs + (Date.now() - pausedAt),
-					endedAt: Date.now()
+					pausedMs: entry.pausedMs + (now - pausedAt),
+					endedAt: now
 				})
 				.where(eq(entries.id, entry.id));
 		} else {
-			await getDb(env.DB)
-				.update(entries)
-				.set({ endedAt: Date.now() })
-				.where(eq(entries.id, entry.id));
+			await getDb(env.DB).update(entries).set({ endedAt: now }).where(eq(entries.id, entry.id));
 		}
 	},
 	pause: async ({ request }) => {
 		const formData = await request.formData();
 		const id = formData.get('id');
 		const entry = await verifyEntry(id);
+		const now = floorToSeconds(Date.now());
 
 		const { pausedAt } = entry;
 		const running = pausedAt === null;
 
 		if (running) {
-			await getDb(env.DB)
-				.update(entries)
-				.set({ pausedAt: Date.now() })
-				.where(eq(entries.id, entry.id));
+			await getDb(env.DB).update(entries).set({ pausedAt: now }).where(eq(entries.id, entry.id));
 		} else {
 			await getDb(env.DB)
 				.update(entries)
-				.set({ pausedAt: null, pausedMs: entry.pausedMs + (Date.now() - pausedAt) })
+				.set({ pausedAt: null, pausedMs: entry.pausedMs + (now - pausedAt) })
 				.where(eq(entries.id, entry.id));
 		}
 	}
