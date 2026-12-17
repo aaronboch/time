@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { enhance } from '$app/forms';
 	import { msToHMS, toDateAndTime } from '#lib/format.ts';
 	import type { Entry } from '#lib/server/db/schema.ts';
 
@@ -12,6 +13,7 @@
 			<th>Started</th>
 			<th>Ended</th>
 			<th>Total</th>
+			<th>Control</th>
 		</tr>
 	</thead>
 	<tbody class="border text-center">
@@ -30,6 +32,27 @@
 					{:else}
 						endedAt null
 					{/if}
+				</td>
+				<td>
+					<form
+						method="POST"
+						action="?/delete"
+						use:enhance={({ cancel }) => {
+							if (confirm('Really Delete?') === false) {
+								cancel();
+							}
+						}}
+						class="flex"
+					>
+						<button
+							type="submit"
+							name="id"
+							value={entry.id}
+							class="cursor-pointer border px-4 py-2 hover:bg-gray-100 hover:text-black"
+						>
+							Delete
+						</button>
+					</form>
 				</td>
 			</tr>
 		{/each}
